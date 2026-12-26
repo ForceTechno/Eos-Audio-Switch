@@ -43,6 +43,8 @@ namespace EAS
             // One-shot CLI modes (do not require GUI or single-instance lock)
             if (listOnly)
             {
+                AppSettings s = AppSettings.Load();
+                Localization.CurrentLanguage = s.Language;
                 ShowDeviceList();
                 return 0;
             }
@@ -88,13 +90,13 @@ namespace EAS
             List<AudioDeviceInfo> outputs = AudioCore.GetActiveDevices(EDataFlow.eRender);
             List<AudioDeviceInfo> inputs = AudioCore.GetActiveDevices(EDataFlow.eCapture);
 
-            string msg = "Aktive Audioausgänge (" + outputs.Count + "):\n";
+            string msg = Localization.Get("ListOutputs") + " (" + outputs.Count + "):\n";
             for (int i = 0; i < outputs.Count; i++)
             {
                 msg += (outputs[i].IsDefault ? "[*] " : "[ ] ") + (i + 1) + ". " + outputs[i].Name + "\n";
             }
 
-            msg += "\nAktive Audioeingänge (" + inputs.Count + "):\n";
+            msg += "\n" + Localization.Get("ListInputs") + " (" + inputs.Count + "):\n";
             for (int i = 0; i < inputs.Count; i++)
             {
                 msg += (inputs[i].IsDefault ? "[*] " : "[ ] ") + (i + 1) + ". " + inputs[i].Name + "\n";
