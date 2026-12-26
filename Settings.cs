@@ -18,6 +18,7 @@ namespace EAS
         public bool StartWithWindows { get; set; }
         public bool CloseToTray { get; set; }
         public bool IncludeCommunications { get; set; }
+        public string Language { get; set; }
 
         public AppSettings()
         {
@@ -29,6 +30,7 @@ namespace EAS
             StartWithWindows = false;
             CloseToTray = true;
             IncludeCommunications = true;
+            Language = Localization.DetectSystemLanguage();
         }
 
         public static string GetSettingsPath()
@@ -68,6 +70,7 @@ namespace EAS
                         else if (key == "StartWithWindows" && bool.TryParse(val, out b)) s.StartWithWindows = b;
                         else if (key == "CloseToTray" && bool.TryParse(val, out b)) s.CloseToTray = b;
                         else if (key == "IncludeCommunications" && bool.TryParse(val, out b)) s.IncludeCommunications = b;
+                        else if (key == "Language" && Localization.IsSupported(val)) s.Language = val.ToLowerInvariant();
                     }
                 }
                 catch
@@ -100,7 +103,8 @@ namespace EAS
                     "SyncInputWithOutput=" + SyncInputWithOutput,
                     "StartWithWindows=" + StartWithWindows,
                     "CloseToTray=" + CloseToTray,
-                    "IncludeCommunications=" + IncludeCommunications
+                    "IncludeCommunications=" + IncludeCommunications,
+                    "Language=" + Language
                 };
                 File.WriteAllLines(path, lines);
             }
