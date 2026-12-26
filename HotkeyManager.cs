@@ -26,14 +26,14 @@ namespace EAS
         {
             if (key == Keys.None)
             {
-                return "Nicht festgelegt";
+                return Localization.Get("HotkeyNotSet");
             }
 
             List<string> parts = new List<string>();
-            if ((modifiers & MOD_CONTROL) != 0) parts.Add("Strg");
-            if ((modifiers & MOD_ALT) != 0) parts.Add("Alt");
-            if ((modifiers & MOD_SHIFT) != 0) parts.Add("Umschalt");
-            if ((modifiers & MOD_WIN) != 0) parts.Add("Win");
+            if ((modifiers & MOD_CONTROL) != 0) parts.Add(Localization.Get("ModCtrl"));
+            if ((modifiers & MOD_ALT) != 0) parts.Add(Localization.Get("ModAlt"));
+            if ((modifiers & MOD_SHIFT) != 0) parts.Add(Localization.Get("ModShift"));
+            if ((modifiers & MOD_WIN) != 0) parts.Add(Localization.Get("ModWin"));
             parts.Add(FormatKeyName(key));
             return string.Join(" + ", parts.ToArray());
         }
@@ -50,17 +50,17 @@ namespace EAS
                 case Keys.OemPeriod: return ".";
                 case Keys.OemMinus: return "-";
                 case Keys.Oemplus: return "+";
-                case Keys.Space: return "Leertaste";
-                case Keys.PageUp: return "Bild↑";
-                case Keys.PageDown: return "Bild↓";
+                case Keys.Space: return Localization.Get("KeySpace");
+                case Keys.PageUp: return Localization.Get("KeyPgUp");
+                case Keys.PageDown: return Localization.Get("KeyPgDn");
                 case Keys.Up: return "↑";
                 case Keys.Down: return "↓";
                 case Keys.Left: return "←";
                 case Keys.Right: return "→";
-                case Keys.Insert: return "Einfg";
-                case Keys.Delete: return "Entf";
-                case Keys.Home: return "Pos1";
-                case Keys.End: return "Ende";
+                case Keys.Insert: return Localization.Get("KeyInsert");
+                case Keys.Delete: return Localization.Get("KeyDelete");
+                case Keys.Home: return Localization.Get("KeyHome");
+                case Keys.End: return Localization.Get("KeyEnd");
                 case Keys.D0: return "0";
                 case Keys.D1: return "1";
                 case Keys.D2: return "2";
@@ -135,11 +135,16 @@ namespace EAS
             OnHotkeyChanged();
         }
 
+        public void RefreshText()
+        {
+            UpdateDisplay();
+        }
+
         private void UpdateDisplay()
         {
             if (_capturing)
             {
-                Text = "Tastenkombination drücken...";
+                Text = Localization.Get("HotkeyPress");
             }
             else
             {
