@@ -5,7 +5,7 @@
 <h1 align="center">EAS – Eos Audio Switch</h1>
 
 <p align="center">
-  Lightweight Windows 11 audio output &amp; input switcher with multi-language GUI, global hotkeys, and system tray support.
+  Lightweight Windows audio output &amp; input switcher with multi-language GUI, global hotkeys, and system tray support.
 </p>
 
 ---
