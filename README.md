@@ -33,7 +33,6 @@ Grab the latest standalone `EAS.exe` from the [Releases](https://github.com/Forc
 - **Start with Windows** — optional checkbox that adds/removes EAS in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (launches minimized to tray with `--tray`).
 - **Close to system tray** — optional checkbox controlling whether clicking `×` hides EAS to the tray (with quick-switch context menu) or exits completely.
 - **Self-contained build** — `eas.ico` and `eas_logo.png` are embedded directly into `EAS.exe`. Settings persist in `%APPDATA%\EAS\settings.cfg`.
-- **Brand color palette** — Bordeaux Red (`#741024`) and Dark Green (`#143523`), matching the EAS logo.
 
 ## Command-Line Usage
 
@@ -47,26 +46,6 @@ EAS can also run as a one-shot command-line tool (exits immediately after switch
 | `--switch-both` (`-b`) | Cycle both active audio output and input and exit. |
 | `--list` (`-l`, `/list`) | Show all active audio outputs and inputs in a dialog window. |
 | `--no-comm` | Do not change the default communications device when switching. |
-
-## Project Structure
-
-```text
-Eos-Audio-Switch/
-├── Localization.cs    # Multi-language strings (EN, DE, FR, ES, IT, PT, PL, NL) & auto-detection
-├── AudioCore.cs       # Windows Core Audio COM interop (IMMDeviceEnumerator, IPolicyConfig)
-├── HotkeyManager.cs   # Global hotkey registration (RegisterHotKey) & HotkeyBox control
-├── MainForm.cs        # WinForms GUI, language selector, and system tray integration
-├── Program.cs         # Entry point (single-instance GUI + CLI modes)
-├── Settings.cs        # Persistent config (%APPDATA%\EAS\settings.cfg) & Windows startup
-├── EAS.csproj         # .NET 8 project file (net8.0-windows, WinExe)
-├── build.ps1          # Zero-SDK build script using built-in Windows PowerShell
-├── build.bat          # Convenience wrapper for build.ps1
-├── eas.ico            # Multi-size application icon (16–256 px)
-├── eas_logo.png       # EAS brand logo
-├── LICENSE            # MIT License
-├── .gitignore         # .NET build artifact ignores
-└── README.md          # Documentation
-```
 
 ## Building from Source
 
