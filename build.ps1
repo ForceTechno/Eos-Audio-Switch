@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 [string[]]$sources = @(
+    (Join-Path $dir 'Localization.cs'),
     (Join-Path $dir 'AudioCore.cs'),
     (Join-Path $dir 'Settings.cs'),
     (Join-Path $dir 'HotkeyManager.cs'),
