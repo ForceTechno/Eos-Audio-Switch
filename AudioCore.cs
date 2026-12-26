@@ -263,8 +263,8 @@ namespace EAS
                 {
                     res.Success = false;
                     res.ErrorMessage = flow == EDataFlow.eRender
-                        ? "Keine aktiven Audioausgänge gefunden."
-                        : "Keine aktiven Audioeingänge gefunden.";
+                        ? Localization.Get("NoOutputsError")
+                        : Localization.Get("NoInputsError");
                     return res;
                 }
 
@@ -328,7 +328,7 @@ namespace EAS
             {
                 if (device.OpenPropertyStore(STGM_READ, out store) != 0 || store == null)
                 {
-                    return "Unbekanntes Gerät";
+                    return Localization.Get("UnknownDevice");
                 }
 
                 PROPERTYKEY pkey;
@@ -359,7 +359,7 @@ namespace EAS
                 if (store != null) Marshal.ReleaseComObject(store);
             }
 
-            return "Unbekanntes Gerät";
+            return Localization.Get("UnknownDevice");
         }
     }
 }
